@@ -133,7 +133,7 @@ export function SignUp({ onClose, onSwitchToSignIn, onNavigate }: SignUpProps) {
       if (redirectPath) {
         window.location.href = redirectPath;
       } else {
-        onNavigate?.('home');
+      onNavigate?.('home');
       }
     } catch (err: any) {
       // Handle API errors

@@ -1,9 +1,10 @@
 import Slider from 'react-slick';
+import { useState } from 'react';
 
 const slides = [
   {
     id: 1,
-    image: '/assets/6b25af3fc63b855ab1d685382f87b4c12b5067d2.png',
+    image: 'https://images.unsplash.com/photo-1618304925090-b68a8c744cbe?w=1920&h=720&fit=crop',
     type: 'custom',
     discount: '',
     title: '',
@@ -11,7 +12,7 @@ const slides = [
   },
   {
     id: 2,
-    image: '/assets/7e2be0d32155949e6b204487f7b8195eaac95d41.png',
+    image: 'https://images.unsplash.com/photo-1655159428752-c700435e9983?w=1920&h=720&fit=crop',
     type: 'custom',
     discount: '',
     title: '',
@@ -19,7 +20,7 @@ const slides = [
   },
   {
     id: 3,
-    image: '/assets/2aa5f6c6f8348c6eed747df512fb481f74563188.png',
+    image: 'https://images.unsplash.com/photo-1599579887642-9821ebe3c79a?w=1920&h=720&fit=crop',
     type: 'custom',
     discount: '',
     title: '',
@@ -27,7 +28,7 @@ const slides = [
   },
   {
     id: 4,
-    image: '/assets/829c563d89452f47b33ae624de65e7d770ba55ac.png',
+    image: 'https://images.unsplash.com/photo-1633629544357-14223c9837d2?w=1920&h=720&fit=crop',
     type: 'custom',
     discount: '',
     title: '',
@@ -35,7 +36,63 @@ const slides = [
   },
   {
     id: 5,
-    image: '/assets/c2ca212a36049c4470714878b2235fa60aab72d9.png',
+    image: 'https://images.unsplash.com/photo-1566563255308-753861417000?w=1920&h=720&fit=crop',
+    type: 'custom',
+    discount: '',
+    title: '',
+    subtitle: ''
+  },
+  {
+    id: 6,
+    image: 'https://images.unsplash.com/photo-1732998340351-b44984f30508?w=1920&h=720&fit=crop',
+    type: 'custom',
+    discount: '',
+    title: '',
+    subtitle: ''
+  },
+  {
+    id: 7,
+    image: 'https://images.unsplash.com/photo-1739133710741-1468de0acf26?w=1920&h=720&fit=crop',
+    type: 'custom',
+    discount: '',
+    title: '',
+    subtitle: ''
+  },
+  {
+    id: 8,
+    image: 'https://images.unsplash.com/photo-1659382151328-30c3df37a69a?w=1920&h=720&fit=crop',
+    type: 'custom',
+    discount: '',
+    title: '',
+    subtitle: ''
+  },
+  {
+    id: 9,
+    image: 'https://images.unsplash.com/photo-1719228159232-48608b807a58?w=1920&h=720&fit=crop',
+    type: 'custom',
+    discount: '',
+    title: '',
+    subtitle: ''
+  },
+  {
+    id: 10,
+    image: 'https://images.unsplash.com/photo-1626775238053-4315516eedc9?w=1920&h=720&fit=crop',
+    type: 'custom',
+    discount: '',
+    title: '',
+    subtitle: ''
+  },
+  {
+    id: 11,
+    image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1920&h=720&fit=crop',
+    type: 'custom',
+    discount: '',
+    title: '',
+    subtitle: ''
+  },
+  {
+    id: 12,
+    image: 'https://images.unsplash.com/photo-1551993005-75c4131b6bd8?w=1920&h=720&fit=crop',
     type: 'custom',
     discount: '',
     title: '',
@@ -44,46 +101,36 @@ const slides = [
 ];
 
 export function HeroSlider() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [sliderRef, setSliderRef] = useState<any>(null);
+  const totalSlides = slides.length;
+
   const settings = {
-    dots: true,
+    dots: false,
     infinite: true,
-    speed: 500,
+    speed: 800,
     slidesToShow: 1,
     slidesToScroll: 1,
     autoplay: true,
-    autoplaySpeed: 5000,
-    arrows: true,
+    autoplaySpeed: 6000,
+    arrows: false,
     pauseOnHover: true,
     fade: true,
-    cssEase: 'ease-in-out',
-    prevArrow: <CustomPrevArrow />,
-    nextArrow: <CustomNextArrow />,
-    appendDots: (dots: any) => (
-      <div style={{ bottom: '20px' }}>
-        <ul style={{ margin: '0px', padding: '0px', display: 'flex', justifyContent: 'center', gap: '8px' }}> {dots} </ul>
-      </div>
-    ),
-    customPaging: () => (
-      <div
-        style={{
-          width: '10px',
-          height: '10px',
-          borderRadius: '50%',
-          background: 'rgba(255, 255, 255, 0.5)',
-          cursor: 'pointer'
-        }}
-      ></div>
-    )
+    cssEase: 'cubic-bezier(0.4, 0, 0.2, 1)',
+    beforeChange: (current: number, next: number) => setCurrentSlide(next),
+    ref: (slider: any) => setSliderRef(slider),
   };
 
   return (
-    <div className="w-full relative">
+    <div className="w-full relative pt-6 sm:pt-8 lg:pt-10">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative">
       <style>{`
         .hero-slider .slick-slider {
           position: relative;
         }
         .hero-slider .slick-list {
           overflow: hidden;
+          border-radius: 12px;
         }
         .hero-slider .slick-dots {
           bottom: 20px;
@@ -93,7 +140,7 @@ export function HeroSlider() {
           margin: 0;
         }
         .hero-slider .slick-dots li.slick-active div {
-          background: #a855f7 !important;
+          background: #06b6d4 !important;
           width: 30px;
           border-radius: 5px;
         }
@@ -102,27 +149,51 @@ export function HeroSlider() {
         }
         .hero-slider .slick-prev,
         .hero-slider .slick-next {
-          z-index: 20;
-          width: 50px;
-          height: 50px;
+          z-index: 25;
+          width: 48px;
+          height: 48px;
         }
         .hero-slider .slick-prev {
-          left: 25px;
+          left: 20px;
         }
         .hero-slider .slick-next {
-          right: 25px;
+          right: 20px;
         }
         .hero-slider .slick-prev:before,
         .hero-slider .slick-next:before {
           display: none;
         }
       `}</style>
-      <div className="hero-slider">
+      <div className="hero-slider relative">
+        {/* Pagination Indicator - Top Right - Matching betsilin exactly */}
+        <div className="absolute top-5 right-5 sm:top-6 sm:right-6 z-30 flex items-center gap-0.5 bg-black/50 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/30 shadow-lg">
+          <button 
+            onClick={() => sliderRef?.slickPrev()}
+            className="text-white hover:text-cyan-400 transition-colors p-1 rounded hover:bg-white/10"
+            aria-label="Previous slide"
+          >
+            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <span className="text-white text-sm font-bold px-3 min-w-[4rem] text-center tracking-wide">
+            {String(currentSlide + 1).padStart(2, '0')}/{String(totalSlides).padStart(2, '0')}
+          </span>
+          <button 
+            onClick={() => sliderRef?.slickNext()}
+            className="text-white hover:text-cyan-400 transition-colors p-1 rounded hover:bg-white/10"
+            aria-label="Next slide"
+          >
+            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
         <Slider {...settings}>
           {slides.map((slide) => (
             <div key={slide.id}>
               {slide.type === 'custom' ? (
-                // Custom full-width image slide
+                // Simple full-width image slide
                 <div className="relative w-full overflow-hidden" style={{ aspectRatio: '42.33 / 15.8' }}>
                   <img
                     src={slide.image}
@@ -198,6 +269,7 @@ export function HeroSlider() {
           ))}
         </Slider>
       </div>
+      </div>
     </div>
   );
 }
@@ -206,7 +278,7 @@ function CustomPrevArrow(props: any) {
   const { onClick } = props;
   return (
     <button
-      className="absolute left-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-black/50 hover:bg-purple-600 rounded-full flex items-center justify-center text-white transition-all duration-300 hover:scale-110 shadow-lg"
+      className="absolute left-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-black/50 hover:bg-cyan-500 rounded-full flex items-center justify-center text-white transition-all duration-300 hover:scale-110 shadow-lg"
       onClick={onClick}
       aria-label="Previous slide"
     >
@@ -221,7 +293,7 @@ function CustomNextArrow(props: any) {
   const { onClick } = props;
   return (
     <button
-      className="absolute right-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-black/50 hover:bg-purple-600 rounded-full flex items-center justify-center text-white transition-all duration-300 hover:scale-110 shadow-lg"
+      className="absolute right-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-black/50 hover:bg-cyan-500 rounded-full flex items-center justify-center text-white transition-all duration-300 hover:scale-110 shadow-lg"
       onClick={onClick}
       aria-label="Next slide"
     >

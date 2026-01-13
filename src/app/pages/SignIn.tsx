@@ -53,7 +53,7 @@ export function SignIn({ onClose, onSwitchToSignUp, onNavigate }: SignInProps) {
       }
 
       // Success - close modal and navigate
-      onClose();
+        onClose();
       if (redirectPath) {
         window.location.href = redirectPath;
       } else {

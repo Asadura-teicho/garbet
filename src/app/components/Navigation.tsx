@@ -31,7 +31,7 @@ export function Navigation({ onNavigate, onShowSignIn, onShowSignUp, onShowDepos
   return (
     <nav className="bg-white shadow-md sticky top-0 z-50">
       {/* Top Header Bar */}
-      <div className="bg-white border-b border-gray-200">
+      <div className="bg-white border-b border-gray-200" style={{ marginTop: 0 }}>
         <div className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-12 sm:h-14">
             {/* Left Side - Logo & Special Buttons */}
@@ -101,19 +101,38 @@ export function Navigation({ onNavigate, onShowSignIn, onShowSignUp, onShowDepos
                 <span>REGISTER</span>
               </Button>
 
-              {/* Language & Time */}
+              {/* Language, Time & Menu */}
               <div className="hidden lg:flex items-center gap-2 ml-2">
+                {/* Turkish Flag Icon */}
+                <div className="w-6 h-4 rounded-sm overflow-hidden border border-gray-300 shadow-sm flex-shrink-0">
+                  <svg viewBox="0 0 24 16" className="w-full h-full">
+                    <rect width="24" height="16" fill="#E30A17"/>
+                    <circle cx="8" cy="8" r="3" fill="white"/>
+                    <path d="M8 5 L9.5 8 L8 7 L6.5 8 Z" fill="#E30A17"/>
+                    <circle cx="8" cy="8" r="2.5" fill="none" stroke="#E30A17" strokeWidth="0.5"/>
+                  </svg>
+                </div>
+                
+                {/* TYPE Dropdown */}
                 <button 
                   onClick={toggleLanguage}
                   className="flex items-center gap-1 px-2 py-1 hover:bg-gray-100 rounded text-xs font-medium text-gray-700"
                 >
-                  <span className="text-xs">{language.toUpperCase()}</span>
+                  <span className="text-xs">TYPE</span>
                   <ChevronDown className="w-3 h-3" />
                 </button>
-                <span className="text-xs text-gray-600 font-medium">{currentTime}</span>
-                <button className="relative p-1 hover:bg-gray-100 rounded">
-                  <Bell className="w-4 h-4 text-gray-600" />
-                  <span className="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
+                
+                {/* Time Box */}
+                <div className="bg-gray-100 rounded-md px-3 py-1.5 border border-gray-200 shadow-sm">
+                  <span className="text-xs text-gray-700 font-medium">{currentTime}</span>
+                </div>
+                
+                {/* Three Dots Menu with Notification */}
+                <button className="relative bg-gray-100 hover:bg-gray-200 rounded-md p-2 transition-colors shadow-sm">
+                  <MoreHorizontal className="w-4 h-4 text-gray-600" />
+                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-cyan-500 rounded-full flex items-center justify-center shadow-sm">
+                    <span className="text-[10px] font-bold text-white">4</span>
+                  </span>
                 </button>
               </div>
 
@@ -130,9 +149,9 @@ export function Navigation({ onNavigate, onShowSignIn, onShowSignUp, onShowDepos
       </div>
 
       {/* Main Navigation Bar */}
-      <div className="bg-gradient-to-r from-indigo-900 via-purple-900 to-purple-800">
+      <div className="bg-purple-950">
         <div className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-12">
+          <div className="flex items-center justify-between h-14 sm:h-16">
             {/* Navigation Links */}
             <div className="hidden lg:flex items-center gap-1">
               <button 
