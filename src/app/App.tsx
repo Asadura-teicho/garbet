@@ -21,6 +21,7 @@ import { DepositPage } from './pages/DepositPage';
 import { WithdrawPage } from './pages/WithdrawPage';
 import { MyProfilePage } from './pages/MyProfilePage';
 import { TransactionHistoryPage } from './pages/TransactionHistoryPage';
+import SweetBonanzaPage from './pages/SweetBonanza';
 
 function AppContent() {
   const [currentPage, setCurrentPage] = useState<'home' | 'slots' | 'sports' | 'livecasino' | 'tvgames' | 'promotions'>('home');
@@ -30,6 +31,7 @@ function AppContent() {
   const [showWithdraw, setShowWithdraw] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
   const [showTransactionHistory, setShowTransactionHistory] = useState(false);
+  const [showSweetBonanza, setShowSweetBonanza] = useState(false);
   const { t } = useLanguage();
 
   const handleNavigation = (page: string) => {
@@ -44,6 +46,15 @@ function AppContent() {
     // For now, just show an alert - can be replaced with actual messages modal later
     alert('Messages feature coming soon!');
   };
+
+  // Sweet Bonanza Game - Show as overlay (check first, before page checks)
+  console.log('🔍 App.tsx render check - showSweetBonanza:', showSweetBonanza);
+  if (showSweetBonanza) {
+    console.log('✅ Rendering SweetBonanzaPage component');
+    return (
+      <SweetBonanzaPage onClose={() => setShowSweetBonanza(false)} />
+    );
+  }
 
   // Promotions Page
   if (currentPage === 'promotions') {
@@ -467,6 +478,11 @@ function AppContent() {
           onShowSignUp={handleShowSignUp}
           onShowDeposit={handleShowDeposit}
           onShowMessages={handleShowMessages}
+          onShowSweetBonanza={() => {
+            console.log('Opening Sweet Bonanza game - setting showSweetBonanza to true');
+            setShowSweetBonanza(true);
+            console.log('showSweetBonanza state set');
+          }}
         />
         {showSignIn && (
           <SignIn 

@@ -19,9 +19,10 @@ interface SlotGamesProps {
   onShowSignUp?: () => void;
   onShowDeposit?: () => void;
   onShowMessages?: () => void;
+  onShowSweetBonanza?: () => void;
 }
 
-export default function SlotGames({ onNavigate, onShowSignIn, onShowSignUp, onShowDeposit, onShowMessages }: SlotGamesProps) {
+export default function SlotGames({ onNavigate, onShowSignIn, onShowSignUp, onShowDeposit, onShowMessages, onShowSweetBonanza }: SlotGamesProps) {
   const [showFilters, setShowFilters] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
@@ -159,7 +160,10 @@ export default function SlotGames({ onNavigate, onShowSignIn, onShowSignUp, onSh
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-3 md:gap-4">
                 {filteredGames.filter(g => g.jackpot).slice(0, 10).map((game, index) => (
                   <div key={index} className="animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
-                    <SlotGameCard {...game} />
+                    <SlotGameCard 
+                      {...game} 
+                      onPlay={game.title === 'Sweet Bonanza' ? onShowSweetBonanza : undefined}
+                    />
                   </div>
                 ))}
               </div>
@@ -177,7 +181,10 @@ export default function SlotGames({ onNavigate, onShowSignIn, onShowSignUp, onSh
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-3 md:gap-4">
                 {filteredGames.filter(g => g.isHot).map((game, index) => (
                   <div key={index} className="animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
-                    <SlotGameCard {...game} />
+                    <SlotGameCard 
+                      {...game} 
+                      onPlay={game.title === 'Sweet Bonanza' ? onShowSweetBonanza : undefined}
+                    />
                   </div>
                 ))}
               </div>
@@ -189,7 +196,10 @@ export default function SlotGames({ onNavigate, onShowSignIn, onShowSignUp, onSh
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-3 md:gap-4">
                 {filteredGames.map((game, index) => (
                   <div key={index} className="animate-fade-in" style={{ animationDelay: `${index * 0.05}s` }}>
-                    <SlotGameCard {...game} />
+                    <SlotGameCard 
+                      {...game} 
+                      onPlay={game.title === 'Sweet Bonanza' ? onShowSweetBonanza : undefined}
+                    />
                   </div>
                 ))}
               </div>
@@ -228,7 +238,11 @@ export default function SlotGames({ onNavigate, onShowSignIn, onShowSignUp, onSh
                 : 'grid-cols-1'
             }`}>
               {slotGames.map((game, index) => (
-                <SlotGameCard key={index} {...game} />
+                <SlotGameCard 
+                  key={index} 
+                  {...game} 
+                  onPlay={game.title === 'Sweet Bonanza' ? onShowSweetBonanza : undefined}
+                />
               ))}
             </div>
 

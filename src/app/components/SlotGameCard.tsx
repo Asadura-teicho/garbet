@@ -10,6 +10,7 @@ interface SlotGameCardProps {
   isHot?: boolean;
   isJackpot?: boolean;
   rtp?: string;
+  onPlay?: () => void;
 }
 
 export function SlotGameCard({ 
@@ -19,7 +20,8 @@ export function SlotGameCard({
   isNew, 
   isHot, 
   isJackpot,
-  rtp 
+  rtp,
+  onPlay
 }: SlotGameCardProps) {
   const [isHovered, setIsHovered] = useState(false);
 
@@ -69,7 +71,22 @@ export function SlotGameCard({
         {/* Hover Overlay */}
         <div className={`absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 sm:gap-3">
-            <Button size="sm" className="bg-purple-600 hover:bg-purple-700 gap-1.5 sm:gap-2 text-xs sm:text-sm">
+            <Button 
+              size="sm" 
+              className="bg-purple-600 hover:bg-purple-700 gap-1.5 sm:gap-2 text-xs sm:text-sm"
+              onClick={(e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                console.log('OYNA button clicked for:', title);
+                console.log('onPlay callback:', onPlay);
+                if (onPlay) {
+                  console.log('Calling onPlay callback');
+                  onPlay();
+                } else {
+                  console.warn('No onPlay callback provided');
+                }
+              }}
+            >
               <Play className="w-3 h-3 sm:w-4 sm:h-4" />
               OYNA
             </Button>

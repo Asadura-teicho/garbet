@@ -1,6 +1,6 @@
+import { useState } from 'react';
 import { Search, User, Menu, Globe, ChevronDown, Tv, Trophy, Grid3x3, Flame, Zap, Ticket, MonitorPlay, Gift, MoreHorizontal, Bell, MessageSquare, Coins } from 'lucide-react';
 import { Button } from './ui/button';
-import { useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 
 interface NavigationProps {
@@ -12,7 +12,9 @@ interface NavigationProps {
 }
 
 export function Navigation({ onNavigate, onShowSignIn, onShowSignUp, onShowDeposit, onShowMessages }: NavigationProps = {}) {
+  // ✅ All hooks MUST be inside this function
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
   const { language, setLanguage, t } = useLanguage();
 
   const handleNavClick = (page: string) => {
@@ -25,7 +27,6 @@ export function Navigation({ onNavigate, onShowSignIn, onShowSignUp, onShowDepos
     setLanguage(language === 'en' ? 'tr' : 'en');
   };
 
-  // Get current time
   const currentTime = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
 
   return (
@@ -103,25 +104,41 @@ export function Navigation({ onNavigate, onShowSignIn, onShowSignUp, onShowDepos
 
               {/* Language, Time & Menu */}
               <div className="hidden lg:flex items-center gap-2 ml-2">
-                {/* Turkish Flag Icon */}
-                <div className="w-6 h-4 rounded-sm overflow-hidden border border-gray-300 shadow-sm flex-shrink-0">
-                  <svg viewBox="0 0 24 16" className="w-full h-full">
-                    <rect width="24" height="16" fill="#E30A17"/>
-                    <circle cx="8" cy="8" r="3" fill="white"/>
-                    <path d="M8 5 L9.5 8 L8 7 L6.5 8 Z" fill="#E30A17"/>
-                    <circle cx="8" cy="8" r="2.5" fill="none" stroke="#E30A17" strokeWidth="0.5"/>
-                  </svg>
-                </div>
-                
-                {/* TYPE Dropdown */}
-                <button 
-                  onClick={toggleLanguage}
-                  className="flex items-center gap-1 px-2 py-1 hover:bg-gray-100 rounded text-xs font-medium text-gray-700"
-                >
-                  <span className="text-xs">TYPE</span>
-                  <ChevronDown className="w-3 h-3" />
-                </button>
-                
+ {/* Language Dropdown */}
+<div className="relative">
+  <button
+    onClick={() => setLangOpen(!langOpen)}
+    className="flex items-center gap-1.5 px-2 py-1 hover:bg-gray-100 rounded text-xs font-medium text-gray-700"
+  >
+    <span>{language === 'tr' ? '🇹🇷' : '🇬🇧'}</span>
+    <span>{language === 'tr' ? 'TR' : 'EN'}</span>
+    <ChevronDown className="w-3 h-3" />
+  </button>
+
+  {langOpen && (
+    <div className="absolute top-7 left-0 w-32 bg-white border rounded-md shadow-lg z-50">
+      <button
+        onClick={() => {
+          setLanguage('tr');
+          setLangOpen(false);
+        }}
+        className="flex items-center gap-2 w-full px-3 py-2 text-xs hover:bg-gray-100"
+      >
+        🇹🇷 Türkçe
+      </button>
+      <button
+        onClick={() => {
+          setLanguage('en');
+          setLangOpen(false);
+        }}
+        className="flex items-center gap-2 w-full px-3 py-2 text-xs hover:bg-gray-100"
+      >
+        🇬🇧 English
+      </button>
+    </div>
+  )}
+</div>
+               
                 {/* Time Box */}
                 <div className="bg-gray-100 rounded-md px-3 py-1.5 border border-gray-200 shadow-sm">
                   <span className="text-xs text-gray-700 font-medium">{currentTime}</span>
